@@ -1,0 +1,460 @@
+* {
+    --red: #ae150d;
+    --redHover: rgb(176, 21, 13, 50%);
+    --fadeRed: #ff1e13;
+    --green: #3d5926;
+    --yellow: #fdd365;
+    --cream: #fdedd6;
+    --brown: #7d340a;
+    --yellow2: #ebb442;
+    --red2: #d02001;
+    --green2: #5d9d30;
+    --veryLightGreen: #ededd5;
+    background-color: var(--cream);
+    color: var(--brown);
+    font-family: "Oregano",
+        cursive;
+    /*normal or italic*/
+}
+
+body {
+    max-width: 1200px;
+    justify-self: center;
+    width: 95%;
+}
+
+/*Header*/
+header,
+header ul,
+header li {
+    background-color: var(--red);
+    color: var(--cream);
+    list-style: none;
+
+    span {
+        background-color: var(--green);
+        color: var(--veryLightGreen);
+        font-size: 1.5rem;
+        padding: 1.5rem;
+        display: flex;
+        justify-content: center;
+        border-bottom: 5px double var(--red);
+    }
+
+    img {
+        width: 30px;
+        height: 30px;
+        background-color: var(--green);
+        justify-content: center;
+        margin-right: 10px;
+    }
+}
+
+/*Navigation/ Wayfinding*/
+.hamburger {
+    cursor: pointer;
+    background-color: var(--red);
+}
+
+.hamburger::before {
+    content: "\2630";
+    font-size: 2rem;
+    width: 50px;
+    color: var(--cream);
+}
+
+.hamburger.show::before {
+    background-color: var(--red);
+    content: "\00d7";
+    width: 50px;
+}
+
+.navigation {
+    display: none;
+}
+
+.navigation.show {
+    display: block;
+}
+
+.navigation ul {
+    list-style-type: none;
+    background-color: var(--red);
+}
+
+.navigation,
+.navigation a {
+    background-color: var(--red);
+    color: var(--cream);
+    text-decoration: none;
+    padding: .25rem;
+    font-size: 1rem;
+    display: block;
+}
+
+.navigation a {
+    border-bottom: 1px solid var(--cream);
+}
+
+.current a {
+    text-decoration: underline;
+}
+
+a:hover {
+    text-decoration: double underline;
+}
+
+
+/*Main*/
+main {
+    p {
+        font-size: 1.2rem;
+    }
+}
+
+h1 {
+    border-top: 5px double var(--red);
+    background-color: var(--green);
+    color: var(--veryLightGreen);
+    padding: 1rem;
+    font-weight: 400;
+    margin-top: 0;
+}
+
+div {
+    border: var(--yellow) 3px solid;
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+a {
+    color: var(--green);
+}
+
+aside {
+    ul {
+        font-size: 1.25rem;
+        list-style: none;
+
+        li {
+            padding-bottom: 10px;
+        }
+    }
+
+    div {
+        border: 3px solid var(--yellow);
+        animation: fadeBorderColor 5s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes fadeBorderColor {
+    from {
+        border-color: var(--yellow2);
+    }
+
+    to {
+        border-color: var(--yellow);
+    }
+}
+
+.ingredientItem {
+    border: none;
+    margin: 0 30px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+    border-bottom: 1px solid var(--green);
+
+
+    p {
+        font-size: 1.25rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+}
+
+.selectCateogryDiv {
+    display: flex;
+    flex-direction: column;
+
+    p {
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+.ingConvertButtons {
+    display: flex;
+    justify-content: space-around;
+    height: 44px;
+
+    button {
+        background-color: var(--red);
+        color: var(--cream);
+        border: 3px outset var(--red);
+
+        &:hover {
+            background-color: var(--green);
+            color: var(--veryLightGreen);
+            border: 3px inset var(--green);
+        }
+    }
+}
+
+.ingConvertButtonsAll {
+    display: flex;
+    height: 44px;
+    margin: 1rem auto 2rem;
+    width: 100%;
+    justify-content: center;
+
+    button {
+        background-color: var(--red);
+        color: var(--cream);
+        border: 3px outset var(--red);
+        width: 90%;
+        font-size: 1rem;
+
+        &:hover {
+            background-color: var(--green);
+            color: var(--veryLightGreen);
+            border: 3px inset var(--green);
+        }
+    }
+}
+
+.ingredientConvertForm {
+    font-size: 1.25rem;
+    display: flex;
+    flex-direction: column;
+
+    label p {
+        font-size: 1rem;
+    }
+
+    fieldset {
+        border: 1px solid var(--green);
+        display: flex;
+        flex-direction: column;
+
+        option,
+        input,
+        select {
+            color: var(--green);
+            font-size: 1.25rem;
+        }
+    }
+
+    input[type="submit"] {
+
+        margin: 10px auto;
+        height: 44px;
+        min-width: 175px;
+        font-size: 1.25rem;
+        border: 3px outset var(--red);
+        background-color: var(--red);
+        color: var(--cream);
+        animation: fadeColor 5s ease-in-out infinite alternate;
+
+        &:hover {
+            animation: fadeColorHover 5s ease-in-out infinite alternate;
+            color: var(--veryLightGreen);
+            background-color: var(--green);
+            border: 3px inset var(--green);
+        }
+
+    }
+}
+
+@keyframes fadeColor {
+    from {
+        background-color: var(--red);
+    }
+
+    to {
+        background-color: var(--fadeRed);
+    }
+}
+
+@keyframes fadeColorHover {
+    from {
+        background-color: var(--green);
+    }
+
+    to {
+        background-color: var(--green2);
+    }
+}
+
+#submittedInfo {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+
+#foodInfo {
+    font-size: 1.1rem;
+    list-style: none;
+    border: 2px solid var(--green);
+    max-width: 500px;
+    width: 80%;
+    padding: 1rem;
+    justify-self: center;
+
+    li {
+        border-bottom: 1px solid var(--green);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 3px;
+
+        &:hover {
+            /*#ae150d*/
+            background-color: var(--redHover);
+
+            p {
+                background-color: rgb(176, 21, 13, 0%);
+                color: var(--cream);
+                font-weight: 400;
+            }
+
+        }
+
+        .nutrientName {
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        p {
+            padding: 0 5px;
+        }
+    }
+
+    h3 {
+        color: var(--green);
+        text-decoration: underline;
+    }
+}
+
+#nutritionh2 {
+    justify-self: center;
+}
+
+.nutritionAmount {
+    justify-self: end;
+    margin-bottom: 0;
+}
+
+.nutritionAside {
+    margin-left: 1rem;
+    font-size: 1.1rem;
+}
+
+.photos {
+    figure {
+        justify-items: center;
+        justify-self: center;
+    }
+
+    figure img {
+        width: 350px;
+    }
+}
+
+/*Footer*/
+footer,
+footer p,
+footer span {
+    background-color: var(--red);
+    color: var(--cream);
+    text-align: center;
+}
+
+/**/
+
+@media only screen and (min-width:580px) {
+    .navigation {
+        display: block;
+    }
+
+    .navigation ul {
+        display: flex;
+        justify-content: space-evenly;
+    }
+
+    .navigation a {
+        border: none;
+    }
+
+    .hamburger {
+        display: none;
+    }
+
+    .photos {
+        div {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        figure {
+            margin: 10px;
+        }
+
+        figure img {
+            height: 500px;
+            width: auto;
+        }
+
+        figcaption {
+            font-size: 1.1rem;
+            text-align: center;
+        }
+    }
+
+    #consoleImg {
+        height: 300px;
+        padding-top: 2rem;
+    }
+
+    footer {
+        display: flex;
+        justify-content: space-evenly;
+    }
+}
+
+@media only screen and (min-width:850px) {
+    main {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 2fr 1fr;
+        grid-template-areas:
+            "header header"
+            "main aside";
+    }
+
+    .mainSection {
+        grid-area: main;
+    }
+
+    h1 {
+        grid-column: span 3;
+    }
+
+    aside {
+        grid-area: aside;
+        /*margin: auto; centers vertically*/
+        margin-left: 1rem;
+    }
+
+    #submittedInfo,
+    .photos {
+        grid-column: 1/3;
+    }
+
+}

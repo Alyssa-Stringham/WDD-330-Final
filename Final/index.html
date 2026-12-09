@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Alyssa Stringham">
+    <meta name="description"
+        content="This page has a website description and information about the javascript, css, and APIs used. It also contains links to the Trello Board, GitHub, and APIs.">
+    <meta name="title" content="Home">
+    <link rel="icon" href="images/chef-hat.svg">
+    <link rel="stylesheet" href="styles/final.css">
+    <link rel="stylesheet" href="styles/normalize.css">
+    <script src="scripts/navigation-dates.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oregano:ital@0;1&display=swap" rel="stylesheet">
+    <meta property="og:title" content="Home Page">
+    <meta property="og:description" content="The home page for the website">
+    <meta property="og:image" content="https://alyssa-stringham.github.io/Final/index.html">
+    <meta property="og:url" content="https://alyssa-stringham.github.io/Final/index.html">
+    <title>Home</title>
+</head>
+
+<body>
+    <header><span><img src="images/chef-hat.svg" alt="chef-hat">Ingredient Unit Conversion and Nutrition</span>
+       <!-- <button id="nav-button" class="hamburger"></button>
+        -->
+       
+    </header>
+    <nav id="nav-bar" class="navigation">
+        <ul>
+            <li class="current"><a href="index.html">Home</a></li>
+            <li><a href="ingredient-weight.html">Ingredient Information</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Home</h1>
+        <section>
+            <div>
+                <h2>Website Description</h2>
+                <p>This website provides information about various ingredients. On the <a
+                        href="ingredient-weight.html">Ingredient Information Page</a>, you can view 80 different
+                    ingredients
+                    and their respective weight in grams per cup. These can be filtered based on 5 categories: Flour &
+                    Starches, Sugar & Syrups, Dairy & Fats, Grains & Misc, and Baking Ingredients. You can also view
+                    nutrition information for a specific ingredient by clicking on the provided link on the ingreident
+                    information
+                    page.
+                </p>
+                <p>The two APIs used on this website are ExactCup and USDA FoodData Central. Their respective links can
+                    be found in the aside under "Resources". Exact cup is used to
+                    get the ingredient names and weights which are displayed on the ingredient information page.
+                    FoodData Central is used to get the nutrition information for each ingredient.</p>
+                <p>A form to convert one of the 80 offered
+                    ingredients from one unit to a different unit can be found on the ingredient information page. The
+                    available
+                    units to convert between
+                    include US
+                    Cups, US
+                    Tablespoons, US Teaspoons, Ounces, Pounds, Grams, Kilograms, Milliliters, and Liters.</p>
+                <p>Once the form is submitted, the user is taken to a new page.
+                    This page utilizes URLSearchParams to retrieve the submitted information. Calculations
+                    are made using the stored data, then the results are displayed to the user. </p>
+                <p>The ingredient information page also contains a link for each ingredient which takes the user to a
+                    "Nutrition Information" page for that ingredient. This page utilizes the USDA FoodData Central API
+                    which returns a list of nutrients and nutrient data for each food using a unique food id. </p>
+
+            </div>
+            <div>
+                <h2>JavaScript</h2>
+                <!--Local Storage Used 3+ Times-->
+                <p>Local storage is used when calculating the nutrient information for an ingredient. In the
+                    ingredient-weight.mjs file (probably rename that to ingredient-information.mjs), the food-id, food
+                    name, and food url are stored in local storage using the function setLocalStorage(). That function
+                    is imported from get-set-local-storage.mjs. Ih the nutrition-info.mjs file, this information is
+                    retrieved from local storage using the function getLocalStorage(). The nutrient information is
+                    displayed by passing the food-id to the API. The food name is displayed as the second header for
+                    this page. A link to the full nutrient information on the USDA website is also provided for the
+                    user. </p>
+                <!--5+ Resposive Events-->
+                <p>Event listeners are used with each of the six category buttons on the ingredient-info.html page. The
+                    buttons for
+                    the ingredient categories generate a list of ingredients in that category when clicked. This is done
+                    using an async function which uses the selected category to filter the complete list of ingredients
+                    from the API
+                    for ingredients in the selected category. The ingredients in that category are then displayed in a
+                    list along with their weight in grams per us cup and a link which takes the user to a page
+                    displaying the nutrient information for that ingredient. A second header displays the selected
+                    category above the list.
+                </p>
+                <p> An
+                    event listener is also used in the form. This listener waits for a change, which is triggered when
+                    the user selects the ingredient category in the form. Once the category is selected, a list of
+                    ingredients in that category is dynamically displayed.
+                </p>
+                <p>Finally, an event listener
+                    is used in the navigation for the website when the screen is smaller than 580px. This alternately
+                    displays or hides the navigation.</p>
+                <p>When the form is submitted, the user is taken to a new page which displays their results. This page
+                    utilizes the convert-ingredient-weight.mjs file which uses URL search params to retrieve the
+                    submitted information. It then calls on the ExactCup API to get the weight information for that
+                    ingredient. A series of if-statements are used to perform the calculations. The unit the user is
+                    converting to is selected for first, then the unit the user is converting from is selected for. Once
+                    both of these have been determined, the necessary calculations are performed and the results are
+                    displayed to the user.</p>
+                <!-- array of JSON with 8+ attributes, dynamically create web application from JSON data retrieved from API, -->
+                <p>Information from the APIs are returned as JSON data. These are read, used for calculations, and/or
+                    displayed depending on the page. </p>
+            </div>
+            <div>
+                <h2>CSS</h2>
+                <!--CSS Animations Used 3-4 Times-->
+                <p>CSS Animations are used for the aside section borders on the home page and ingredient information
+                    page. It is also used twice on the form submit button on the ingredient information page. By default
+                    the background fades from a darker red to a lighter red; when a user hovers over it, the background
+                    from a darker
+                    green to a lighter green. All animations are fade-in-out infinite alternate on a 5 second interval.
+                </p>
+                <!--CSS Hover used Many Times-->
+                <p>Hover events are used on links and buttons throughout the website. Links receive a double-bottom
+                    border when a user hovers over them. Buttons change from a red background color with an outset
+                    border to a green background color with an inset border. Hover is also used to highlight the row a
+                    user is hovering over in the displayed results for nutrient information. </p>
+            </div>
+        </section>
+
+        <aside>
+            <!--            <div>
+                <h2>Directory</h2>
+                <ul>
+                    <li><a href="ingredient-weight.html">View Ingredient Information</a></li>
+                    <li><a href="ingredient-weight.html">Convert Ingredient Unit</a></li>
+
+
+                </ul>
+            </div>-->
+            <div>
+                <h2>Resources</h2>
+                <ul>
+                    <li><a href="https://trello.com/b/jbZiTHiy/wdd330-final-project" target="_blank">Trello Board</a>
+                    </li>
+                    <li><a href="" target="_blank">GitHub Repository</a></li>
+                    <li><a href="https://fdc.nal.usda.gov/" target="_blank">USDA FoodData Central Home</a></li>
+                    <li><a href="https://fdc.nal.usda.gov/api-guide" target="_blank">USDA FoodData Central API Guide</a>
+                    </li>
+                    <li><a href="https://exactcup.github.io/api/" target="_blank">ExactCup</a></li>
+
+                </ul>
+            </div>
+            <div>
+                <h2>API Descriptions</h2>
+                <p>The first API used on this website is ExactCup. This API does not require a key to use. There are 5
+                    main endpoints for this API; this website only uses one - GET /api/v1/ingredients.json - as it
+                    contained all the needed information. This endpoint returns information in json, including the name
+                    of each ingredient and weights per unit (grams per cup, grams per tablespoon, grams per teaspoon,
+                    grams per ml, and ounces per cup). This information is called and used when performing the
+                    calculations to convert between units. The grams per us cup is also displayed with the ingredient
+                    name in the main section of the ingredient-information.html page.</p>
+                <p>The second API used on this website is the USDA FoodData Central API. This API does require a key,
+                    but provides a demo key for initial use. Because there is a rate limit (both with the demo key and
+                    with a regular key), this API is only called when a user clicks on a specific ingredient item to see
+                    the nutrient information for that item. The API is called with the food ID first and all nutrient
+                    information is returned as json. Certain nutrients are first selected by their ID - to display a
+                    maxium of 25 nutrients which are most often on food labels - and only
+                    nutrients with a value higher than 0 are displayed. The nutrients are separated by nutrient type to
+                    make the display easier for the user to navigate and view. If a user hovers over a line, it is
+                    highlighted. A link to the full nutrient information
+                    on the USDA website is also provided for the user. This link is also displayed if the rate limit for
+                    the API key has been reached or if there is an error loading the information. </p>
+
+            </div>
+            <div>
+                <h2>A Note on the USDA API</h2>
+                <p>I obtained an API key from the USDA and was able to get everything to work locally. However, the USDA
+                    requires that, to use a key, it must be kept private. I was unable to get the key to work when it
+                    was stored in an .env file, so I have used to USDA FoodData Central Demo Key for this website. I
+                    have included several screenshots from when the key was used and have included them <a
+                        href="api-images.html">on
+                        this page</a> since the demo key has a very limited amount of calls (30 calls per hour; 50 calls
+                    per day). The demo key should be sufficient for testing the website. </p>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <p>WDD330 Final Project</p>
+        <p>&copy;<span id="currentYear"></span>&nbsp;|&nbsp; Alyssa
+            Stringham &nbsp;|&nbsp; Utah</p>
+        <p>Last Modified: <span id="lastModified"></span></p>
+    </footer>
+
+</body>
+
+</html>

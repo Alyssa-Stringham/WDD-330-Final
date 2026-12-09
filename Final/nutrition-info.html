@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Alyssa Stringham">
+    <meta name="description"
+        content="This page displays the nutrient information for the user selected ingredient. A link to the complete information as found on the USDA website is also displayed.">
+    <meta name="title" content="Nutrition Information">
+    <link rel="icon" href="images/chef-hat.svg">
+    <link rel="stylesheet" href="styles/final.css">
+    <script src="scripts/navigation-dates.js" defer></script>
+    <script src="scripts/nutrition-info.mjs" type="module"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oregano:ital@0;1&display=swap" rel="stylesheet">
+    <meta property="og:title" content="Ingredient Nutrition Information">
+    <meta property="og:description"
+        content="This page displays the nutrition information for a selected ingredient. It also provides a link to the complete nutrient information on the USDA website.">
+    <meta property="og:image" content="https://alyssa-stringham.github.io/Final-Project/nutrition-info.html">
+    <meta property="og:url" content="https://alyssa-stringham.github.io/Final-Project/nutrition-info.html">
+    <title>Nutrition Information</title>
+</head>
+
+<body>
+    <header><span><img src="images/chef-hat.svg" alt="chef-hat">Ingredient Unit Conversion and Nutrition</span>
+       <!--<button id="nav-button" class="hamburger"></button>
+        --> 
+    </header>
+    <nav id="nav-bar" class="navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ingredient-weight.html">Ingredient Information</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Nutrition Information</h1>
+        <section>
+
+            <div class="nutritionInfo">
+                <h2 id="nutritionh2"></h2>
+                <ul id="foodInfo">
+                    Nutrition Information Is Loading...
+                </ul>
+            </div>
+        </section>
+
+        <aisde class="nutritionAside">
+            <div>
+                <p>Nutrition Information and food data provided by the USDA through <a href="https://fdc.nal.usda.gov/"
+                        target="_blank">FoodData Central</a>. USDA calculates values per 100g or 100ml
+                    from
+                    values per serving.</p>
+                <p> To view the all
+                    nutrition information for this food or adjust the amount, visit the <a href=""
+                        id="foodInfoLink"></a></p>
+
+            </div>
+            <div>
+                <p>Not quite what you're looking for? <a href="https://fdc.nal.usda.gov/food-search?type=Foundation"
+                        target="_blank">Search
+                        the USDA Database.</a></p>
+            </div>
+        </aisde>
+    </main>
+    <footer>
+        <p>WDD330 Final Project</p>
+        <p>&copy;<span id="currentYear"></span>&nbsp;|&nbsp; Alyssa
+            Stringham &nbsp;|&nbsp; Utah</p>
+        <p>Last Modified: <span id="lastModified"></span></p>
+    </footer>
+
+</body>
+
+</html>
